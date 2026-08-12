@@ -1,0 +1,7 @@
+| Service            | Monthly Cost  |
+| ------------------ | ------------- |
+| Apify Starter Plan | $39           |
+| Google Sheets      | Free          |
+| MCP Server Hosting | $5–10         |
+| OpenAI API         | $10–20        |
+| Total              | ~$55–70/month |

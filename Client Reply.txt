@@ -1,0 +1,48 @@
+Hello,
+
+Thank you for sharing your requirements.
+
+I would build an AI-powered real estate listing intelligence system using Apify and MCP.
+
+Solution Overview:
+
+1. Apify will automatically scrape property listing websites daily and collect:
+
+   * Property Title
+   * Location
+   * Price
+   * Contact Information
+   * Listing URL
+
+2. The collected data will be stored in Google Sheets for centralized management.
+
+3. An MCP Server will expose the following tools:
+
+   * Latest Listings
+   * Search Listings by Location
+   * Search Listings by Budget
+   * Cheapest Listing Today
+
+4. The AI Assistant will use these MCP tools to answer questions such as:
+
+   * Show me apartments under $2000
+   * How many listings are available in Downtown Dubai?
+   * Who posted the cheapest apartment today?
+
+Estimated Delivery Timeline:
+
+* Data Collection Setup: 1 Day
+* Database Integration: 0.5 Day
+* MCP Server Development: 1 Day
+* AI Assistant Integration: 0.5 Day
+* Testing & Deployment: 1 Day
+
+Total Estimated Delivery Time: 4 Business Days.
+
+Estimated Monthly Operating Cost:
+Approximately $55–70/month depending on usage.
+
+Best Regards
+Bishal Dey 
+AI Automation Trainee at OSTAD
+

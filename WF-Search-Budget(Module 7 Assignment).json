@@ -1,0 +1,106 @@
+{
+  "name": "WF-Search-Budget(Module 7 Assignment)",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "jsonExample",
+        "jsonExample": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"max_price\": {\n      \"type\": \"number\"\n    }\n  }\n}"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f3f39ccf-0fa9-4ba3-9d2e-90b7008c81d0",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1a41LQhY9PGAMUhjZRi9Sxds_2Y9fw6qj0hKgeDwSSDY",
+          "mode": "list",
+          "cachedResultName": "Dubai Listing",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a41LQhY9PGAMUhjZRi9Sxds_2Y9fw6qj0hKgeDwSSDY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a41LQhY9PGAMUhjZRi9Sxds_2Y9fw6qj0hKgeDwSSDY/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "bb66498b-8999-438e-8f86-42ad2d03b8e9",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S31aTjwh4wJigoQc",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const budget =\nNumber(\n$input.first().json.max_price\n);\n\nreturn items.filter(\nitem =>\nNumber(item.json.Price)\n<= budget\n);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "443db67e-efc7-433b-9621-2f970b0d6223",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "f3fb9394-ca60-435e-b907-6b8ab2abb7f5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e719612411850b3dee0e8dd79b516bca1ddd6ece2208d5e3a88b1a4321266de8"
+  },
+  "nodeGroups": [],
+  "id": "EKmZeqc5IhBCKl3d",
+  "tags": []
+}

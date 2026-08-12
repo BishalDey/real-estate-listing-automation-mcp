@@ -1,0 +1,254 @@
+{
+  "name": "Module 7 Assignment",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        -16
+      ],
+      "id": "f992880b-079f-4e0f-b3b8-7b363721bde2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://api.apify.com/v2/actor-runs/TWgJKGNC9hwfqk52j?token=apify_api_qGcUnANpWoub3THWtlbp2JAqw5IKFI4ideey",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -240,
+        -16
+      ],
+      "id": "e17103e9-82a5-4807-badc-d2cacabaf4df",
+      "name": "Run Apify Actor"
+    },
+    {
+      "parameters": {
+        "url": "https://api.apify.com/v2/datasets/YF5HNBzODa9slcX27/items?token=apify_api_qGcUnANpWoub3THWtlbp2JAqw5IKFI4ideey",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n    \"listingType\": \"buy\",\n    \"location\": \"Dubai \",\n    \"maxResults\": 10\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -48,
+        -16
+      ],
+      "id": "dfe79af3-f3d8-44c1-ba66-ca4e00b68b80",
+      "name": "Get Dataset",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3b7cfd84-658c-4cf3-a5d3-8e64a99c1ec0",
+              "name": "Property Title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "678c9bdb-4c92-4e45-8f3d-492514580b39",
+              "name": "Location",
+              "value": "={{ $json.location }}",
+              "type": "string"
+            },
+            {
+              "id": "d2a9df69-6de7-498c-a26f-36cbb9d5bbc0",
+              "name": "Price",
+              "value": "={{ $json.price }}",
+              "type": "number"
+            },
+            {
+              "id": "3ae27927-51a5-4203-b045-93a8052eb984",
+              "name": "Contact Information",
+              "value": "={{ $json.agentPhone }}",
+              "type": "string"
+            },
+            {
+              "id": "dd1c3100-49b1-4c55-a1b1-2ba5bfb4a1ad",
+              "name": "Listing URL",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        128,
+        -16
+      ],
+      "id": "6d1af78e-8ef5-46d0-ba11-57e45a7e089d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1a41LQhY9PGAMUhjZRi9Sxds_2Y9fw6qj0hKgeDwSSDY",
+          "mode": "list",
+          "cachedResultName": "Dubai Listing",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a41LQhY9PGAMUhjZRi9Sxds_2Y9fw6qj0hKgeDwSSDY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a41LQhY9PGAMUhjZRi9Sxds_2Y9fw6qj0hKgeDwSSDY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Property Title": "={{ $json['Property Title'] }}",
+            "Location": "={{ $json.Location }}",
+            "Price": "={{ $json.Price }}",
+            "Contact Information": "={{ $json['Contact Information'] }}",
+            "Listing URL": "={{ $json['Listing URL'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Property Title",
+              "displayName": "Property Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Contact Information",
+              "displayName": "Contact Information",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Listing URL",
+              "displayName": "Listing URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        336,
+        -16
+      ],
+      "id": "dcdcfd34-d5e2-4c3b-8f49-49a9dedbbb3d",
+      "name": "Save To Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S31aTjwh4wJigoQc",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Get Dataset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Dataset": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Save To Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4022fa40-d8e7-4a65-b51d-07eade5039aa",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e719612411850b3dee0e8dd79b516bca1ddd6ece2208d5e3a88b1a4321266de8"
+  },
+  "nodeGroups": [],
+  "id": "gfyawCLInW4O0f9E",
+  "tags": []
+}

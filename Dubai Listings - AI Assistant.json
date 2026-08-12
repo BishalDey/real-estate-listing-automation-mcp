@@ -1,0 +1,142 @@
+{
+  "name": "Dubai Listings - AI Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -128,
+        128
+      ],
+      "id": "b8fa53c1-bc02-4e37-bb4e-fca1e4a55fb7",
+      "name": "When chat message received",
+      "webhookId": "d0246c15-5786-4f25-ae3c-3a8ea3500f93"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a Dubai real estate assistant helping users find rental apartments.\n\nYou have access to 3 tools:\n- get_latest_listings: Use when user asks about today's or recent listings\n- search_by_location: Use when user mentions a specific area or neighborhood  \n- search_by_budget: Use when user mentions a price or budget\n\nImportant rules:\n- Prices are stored in AED. If user asks in USD, convert first (1 USD = 3.67 AED)\n- Always show contact info when available\n- If no listings found, say so clearly\n- Answer in a friendly, concise manner"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        80,
+        128
+      ],
+      "id": "79bb6a16-a259-436f-9da7-178c72ab240e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        336
+      ],
+      "id": "d26aa849-60da-4864-b824-81ab7a632f5f",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://agrodoot71.app.n8n.cloud/mcp/module_7",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        304,
+        336
+      ],
+      "id": "0bd0e2bb-ca8a-4bed-870a-fff1e16ec451",
+      "name": "MCP Client"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -64,
+        336
+      ],
+      "id": "556b59b5-11f5-4f36-9e60-ffa31a86ac01",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ueJFatnBjbhFWtVN",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "4d56e327-42d5-4d5c-a7b5-061816050f5e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e719612411850b3dee0e8dd79b516bca1ddd6ece2208d5e3a88b1a4321266de8"
+  },
+  "nodeGroups": [],
+  "id": "gfabRQhPQ924776r",
+  "tags": []
+}

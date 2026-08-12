@@ -1,0 +1,204 @@
+{
+  "name": "MCP Server for Assignment 7",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "module_7"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        0,
+        -160
+      ],
+      "id": "b9604a2a-02f3-4864-bcb0-541525fc1c59",
+      "name": "MCP Server Trigger",
+      "webhookId": "40114d99-4ac6-4314-8630-92c9f3edb606"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "ldO5yfx7xhZ9L88H",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/ldO5yfx7xhZ9L88H",
+          "cachedResultName": "WF-Latest-Listings(Module 7 Assignment)"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "latest_listing"
+          ],
+          "schema": [
+            {
+              "id": "latest_listing",
+              "displayName": "latest_listing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        -128,
+        32
+      ],
+      "id": "686210a1-4419-47a4-9515-f660a70e075b",
+      "name": "Call 'WF-Latest-Listings(Module 7 Assignment)'"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "9dslVNDCdPaLQ159",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/9dslVNDCdPaLQ159",
+          "cachedResultName": "WF-Search-Location(Module 7 Assignment)"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": true
+            },
+            {
+              "id": "properties",
+              "displayName": "properties",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "object",
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        64,
+        80
+      ],
+      "id": "cf93a2c9-0786-46a2-ab0f-864edb940423",
+      "name": "Call 'WF-Search-Location(Module 7 Assignment)'"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "EKmZeqc5IhBCKl3d",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/EKmZeqc5IhBCKl3d",
+          "cachedResultName": "WF-Search-Budget(Module 7 Assignment)"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": true
+            },
+            {
+              "id": "properties",
+              "displayName": "properties",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "object",
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        64
+      ],
+      "id": "3e2b903b-2f15-4bec-af31-42efb4a0359b",
+      "name": "Call 'WF-Search-Budget(Module 7 Assignment)'"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Call 'WF-Latest-Listings(Module 7 Assignment)'": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'WF-Search-Location(Module 7 Assignment)'": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'WF-Search-Budget(Module 7 Assignment)'": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "dda296fb-86ec-4932-a388-44f6bbecf1e9",
+  "meta": {
+    "instanceId": "e719612411850b3dee0e8dd79b516bca1ddd6ece2208d5e3a88b1a4321266de8"
+  },
+  "nodeGroups": [],
+  "id": "gX2kLH9SmyRmu0P8",
+  "tags": []
+}
